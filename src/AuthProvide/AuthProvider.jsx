@@ -63,8 +63,69 @@ const AuthProvider = ({ children }) => {
       position: "top-right",
     });
   };
+  const warningToast = (text) => {
+    return toast.warn(text, {
+      position: "bottom-center",
+    });
+  };
 
-  return null;
+  useEffect(() => {
+    setLoading(true);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+
+      setLoading(false);
+      const userEmail = currentUser?.email || user?.email;
+      const loggedUser = { email: userEmail };
+
+      if (currentUser) {
+        axios
+          .post(`${import.meta.env.VITE_API_URL}/jwt`, loggedUser, {
+            withCredentials: true,
+          })
+          .then((res) => {
+            // console.log("current user data", res.data);
+          });
+      } else {
+        axios
+          .post(`${import.meta.env.VITE_API_URL}/Logout`, loggedUser, {
+            withCredentials: true,
+          })
+          .then((res) => {
+            // console.log("token response", res.data);
+          });
+      }
+
+      return () => {
+        unsubscribe();
+      };
+    });
+  }, [user?.email]);
+
+  const shareTools = {
+    user,
+    loading,
+    dark,
+    setLoading,
+    setDark,
+    setUser,
+    registerUser,
+    logInUser,
+    logInWithGoogle,
+    logInWithGithub,
+    logOut,
+    profileUpdate,
+    successToast,
+    errorToast,
+    warningToast,
+  };
+  return (
+    <AuthContext.Provider value={shareTools}>{children}</AuthContext.Provider>
+  );
+};
+
+AuthProvider.propTypes = {
+  children: PropTypes.node,
 };
 
 export default AuthProvider;
