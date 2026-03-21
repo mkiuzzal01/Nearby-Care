@@ -138,8 +138,172 @@ const View_Details = () => {
                       document.getElementById("my_modal_3").showModal()
                     }
                     className="btn bg-[#7fb800] text-white"
-
-  return null;
+                  >
+                    Book Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dialog id="my_modal_3" className="modal">
+        <div className="modal-box lg:w-1/2 lg:max-w-5xl">
+          <form method="dialog">
+            {/* if there is a button in form, it will close the modal */}
+            <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
+              ✕
+            </button>
+          </form>
+          <form onSubmit={handleSubmit}>
+            <h1 className="text-center text-3xl font-semibold my-3">Book Appointment !</h1>
+            <div className="flex justify-center">
+              <img src={info?.photo} alt="" className="lg:w-1/4 h-1/4" />
+            </div>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 p-4">
+              <div className="form-control">
+                <label className="label">
+                  <span className="block text-sm font-medium ">
+                    Appointment ID
+                  </span>
+                </label>
+                <input
+                  defaultValue={info?._id}
+                  disabled
+                  type="text"
+                  placeholder="Appointment ID"
+                  className="input w-full input-bordered focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                  name="id"
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="block text-sm font-medium ">
+                    Expertise Name
+                  </span>
+                </label>
+                <input
+                  defaultValue={info?.expertise}
+                  disabled
+                  type="text"
+                  placeholder="Expertise Name"
+                  className="input w-full input-bordered focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                  name="Expertise_Name"
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="block text-sm font-medium">
+                    Doctor Email
+                  </span>
+                </label>
+                <input
+                  defaultValue={info?.doctorEmail}
+                  disabled
+                  type="email"
+                  placeholder="Doctor Email"
+                  className="input w-full input-bordered focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                  name="doctor_email"
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="block text-sm font-medium ">
+                    Doctor Name
+                  </span>
+                </label>
+                <input
+                  defaultValue={info?.doctorName}
+                  disabled
+                  type="text"
+                  placeholder="Doctor Name"
+                  className="input w-full input-bordered focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                  name="Doctor_Name"
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="block text-sm font-medium ">Your Email</span>
+                </label>
+                <input
+                  defaultValue={user?.email}
+                  disabled
+                  type="email"
+                  placeholder="Your Email"
+                  className="input w-full input-bordered focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                  name="user_Email"
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="block text-sm font-medium ">Your Name</span>
+                </label>
+                <input
+                  defaultValue={user?.displayName}
+                  disabled={user?.displayName}
+                  type="text"
+                  placeholder="Your Name"
+                  className="input w-full input-bordered focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                  name="user_Name"
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="block text-sm font-medium ">
+                    Appointment Date and Time
+                  </span>
+                </label>
+                <input
+                  required
+                  type="datetime-local"
+                  className="input w-full input-bordered focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                  name="date_and_time"
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="block text-sm font-medium ">
+                    Appointment Cost
+                  </span>
+                </label>
+                <input
+                  defaultValue={info?.consultation_cost}
+                  disabled
+                  placeholder="Appointment Cost"
+                  type="text"
+                  className="input w-full input-bordered focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                  name="cost"
+                />
+              </div>
+            </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="block text-sm font-medium ">
+                  Special Instruction
+                </span>
+              </label>
+              <textarea
+                placeholder="Enter Your Instruction (Optional)"
+                name="Instruction"
+                id=""
+                cols="30"
+                rows="10"
+                className="input w-full input-bordered focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+              ></textarea>
+            </div>
+       
+            <div className="my-2">
+              <input
+                type="submit"
+                className={dark?`btn w-full bg-green-700`:`btn w-full bg-sky-300`}
+                value="Book Appointment"
+              />
+            </div>
+          </form>
+        </div>
+      </dialog>
+    </div>
+  );
 };
 
 export default View_Details;
