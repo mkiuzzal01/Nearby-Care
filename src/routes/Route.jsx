@@ -74,7 +74,88 @@ const Router = createBrowserRouter([
     ],
   },
 
-  }
+  // =========================
+  //Dashboard Related Routes
+
+  {
+    path: "Dashboard",
+    element: (
+      <PrivetRoute>
+        <Dashboard></Dashboard>
+      </PrivetRoute>
+    ),
+    children: [
+      {
+        path:'/Dashboard',
+        element: (
+          <Suspense fallback={<Loading></Loading>}>
+            <UserProfile></UserProfile>
+          </Suspense>
+        ),
+      },
+      {
+        path: "Add_Appointment",
+        element: (
+          <Suspense fallback={<Loading></Loading>}>
+            <AddAppointment></AddAppointment>
+          </Suspense>
+        ),
+      },
+      {
+        path: "Manage_Appointment",
+        element: (
+          <Suspense fallback={<Loading></Loading>}>
+            <Manage_Appointment></Manage_Appointment>
+          </Suspense>
+        ),
+      },
+      {
+        path: "Your_Booked",
+        element: (
+          <Suspense fallback={<Loading></Loading>}>
+            <Your_Booked></Your_Booked>
+          </Suspense>
+        ),
+      },
+      {
+        path: "Patients_Booked",
+        element: (
+          <Suspense fallback={<Loading></Loading>}>
+            <Patients_Booked></Patients_Booked>
+          </Suspense>
+        ),
+      },
+      {
+        path: "Update_Appointment/:id",
+        loader: async ({ params }) =>
+          fetch(`${import.meta.env.VITE_API_URL}/View_Details/${params.id}`),
+        element: (
+          <Suspense fallback={<Loading></Loading>}>
+            <Update_Appointment></Update_Appointment>
+          </Suspense>
+        ),
+      },
+    ],
+  },
+
+  // ==================================
+ //Authentication Related Route
+  {
+    path: "Login",
+    element: (
+      <Suspense fallback={<Loading></Loading>}>
+        <Login></Login>
+      </Suspense>
+    ),
+  },
+  {
+    path: "Register",
+    element: (
+      <Suspense fallback={<Loading></Loading>}>
+        <Register></Register>
+      </Suspense>
+    ),
+  },
 ]);
 
-export default route;
+export default Router;
