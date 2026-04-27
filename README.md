@@ -20,3 +20,22 @@ This setup aims to streamline the appointment booking process, improve transpare
    
 2. Online Payment Integration: Integrated secure online payments for appointments.
 
+4. Appointment Management: Developed a doctor dashboard to manage and update
+real-time schedules and take actions based on bookings.
+
+## Uses Technology:
+=> Front-end: HTML, CSS, Tailwind, JavaScript, React js
+
+=> Backend: Node js, Express js
+
+=> Database: MongoDB
+
+=>Authentication: Firebase
+
+## Follow the instructions if running this project on a local machine:
+
+=> npm install
+
+=> Set up Environment Variables
+
+=> npm run dev
